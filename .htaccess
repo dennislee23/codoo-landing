@@ -20,5 +20,5 @@ RedirectMatch 404 /\.git
 # this list. Keep it in step with the sidebar in the Worker's nav.ts.
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteRule ^(admin|panel|inbox|arrivals|apartments|learn|waiting|ask|health|progress|incidents|status|img)(/.*)?$ app.php [L,QSA]
+  RewriteRule ^(admin|panel|inbox|arrivals|apartments|learn|waiting|ask|reviews|supervisor|health|progress|incidents|status|img)(/.*)?$ app.php [L,QSA]
 </IfModule>
