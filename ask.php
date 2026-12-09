@@ -47,7 +47,7 @@ FEATURES
 Any-language replies (50+, detects the guest's language), self check-in (lockbox codes, key locations, the way in), Wi-Fi and parking, human handoff to the operator on Telegram, pre-sales (answers people who haven't booked, suggests apartments, sends booking links, passes date and price questions to the operator), conversation memory, and a post-checkout review nudge.
 
 BUILT IN-HOUSE (key point)
-Codoo is built end to end by KittyKat. It is not a layer on top of a third-party chatbot tool. Direct integrations: the official WhatsApp Cloud API, the operator's channel manager and the AI model — no reseller platform in the middle, no per-seat markup, no vendor lock-in. Guest data stays with the operator. Tone, languages, rules and escalation are all tunable. Codoo answers only from the operator's real apartment data; if a detail isn't set it asks the operator instead of guessing.
+Codoo is built end to end by KittyKat. It is not a layer on top of a third-party chatbot tool. Direct integrations: the official WhatsApp Cloud API, the operator's channel manager and the AI model — no reseller chatbot platform in the middle, no per-seat markup. If the operator leaves, the WhatsApp number goes with them. Tone, languages, rules and escalation are all tunable. Codoo answers only from the operator's real apartment data; if a detail isn't set it asks the operator instead of guessing.
 
 LIVE PROOF
 Codoo has been running since May 2026 in an operation with 20+ apartments in Tallinn — on its own WhatsApp line and inside the Booking.com chat, 24/7, replying in any language the guest writes in.

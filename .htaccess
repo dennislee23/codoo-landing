@@ -14,6 +14,9 @@
 </IfModule>
 # Block the .git directory from the web
 RedirectMatch 404 /\.git
+# Internal files: README and the old (June) setup guide are not for visitors
+RedirectMatch 404 \.md$
+RedirectMatch 404 ^/Codoo-Setup-Guide\.pdf$
 # Team panel (proxied to the codoo-bot Worker; Basic Auth enforced by the Worker).
 # app.php is a universal proxy — it forwards the path, the query and the auth
 # header verbatim — so a new panel page needs nothing here except its name in

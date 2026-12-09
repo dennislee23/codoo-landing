@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /update.html
+Disallow: /channels-demo.html
+
+Sitemap: https://codoo.kittykat.tech/sitemap.xml
