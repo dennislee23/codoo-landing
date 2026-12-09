@@ -9,7 +9,7 @@
 declare(strict_types=1);
 
 const MODEL          = 'claude-sonnet-5-5';   // Sonnet 4.5 was retired 30.11.2026
-const MAX_TOKENS     = 500;
+const MAX_TOKENS     = 1000;
 const MAX_MSG_LEN    = 1000;
 const MAX_HISTORY    = 8;          // turns kept
 const RATE_LIMIT     = 12;         // requests
