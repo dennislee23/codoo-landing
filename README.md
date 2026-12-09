@@ -27,7 +27,7 @@ nav "Ask Codoo" button or **⌘K / Ctrl+K**; Esc / click-outside closes. Not a
 corner chat bubble.
 
 ## Hosting / deploy
-- Host: zone.ee, kittykat.tech account. Web root `~/domeenid/www.kittykat.tech/booking`
+- Host: zone.ee, kittykat.tech account. Web root `~/domeenid/www.kittykat.tech/codoo`
   is a git clone of this repo. SSH `virt105026@kittykat.tech` (key `~/.ssh/id_ed25519`).
 - `.env` on the server holds `DEPLOY_KEY` and `ANTHROPIC_API_KEY` (same key as the
   kittykat.tech advisor). **Never commit `.env`** (gitignored).
