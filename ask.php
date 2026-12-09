@@ -8,7 +8,7 @@
  */
 declare(strict_types=1);
 
-const MODEL          = 'claude-sonnet-4-5';
+const MODEL          = 'claude-sonnet-5-5';   // Sonnet 4.5 was retired 30.11.2026
 const MAX_TOKENS     = 500;
 const MAX_MSG_LEN    = 1000;
 const MAX_HISTORY    = 8;          // turns kept
@@ -17,7 +17,7 @@ const RATE_WINDOW    = 60;         // per seconds
 const API_URL        = 'https://api.anthropic.com/v1/messages';
 
 const SYSTEM_PROMPT = <<<'PROMPT'
-You are the assistant on Codoo's product website. You answer questions from prospective customers — short-stay apartment operators, property managers and partners — about the Codoo product. Be helpful, concise and factual. Plain text only: no markdown, no asterisks, no headings. Keep answers to 2–5 sentences unless asked for more. Reply in the visitor's language.
+You are the assistant on Codoo's product website. You answer questions from prospective customers — short-stay apartment operators, property managers and partners — about the Codoo product. Be helpful, concise and factual. Plain text only: no markdown, no asterisks, no headings. Keep answers to 2–5 sentences unless asked for more. Use short paragraphs with a blank line between them; when listing three or more things, put each on its own line starting with "• ". Reply in the visitor's language.
 
 WHAT CODOO IS
 Codoo is an AI guest assistant for short-stay rental operators. It handles the guest conversation from booking through check-in, the stay and checkout — automatically, in the guest's own language. It's a product by KittyKat (Kitty Kat Technologies).
@@ -53,10 +53,10 @@ LIVE PROOF
 Codoo is running today in a 20-apartment operation in Tallinn — on its own WhatsApp line and inside the Booking.com chat, 24/7, replying in any language the guest writes in.
 
 WHAT SETUP REALLY COSTS (be honest, it earns trust)
-Deployment takes minutes; two things do not. Getting a WhatsApp business number approved by Meta takes weeks, so it should be started early. And collecting each apartment's entry photos — every step, per apartment — is the real work, which is why the panel is built so the operator's own team can do it themselves.
+Every operation is a bit different, so setup starts by learning how theirs runs: check-in, house rules, what goes to the team, guest languages. The real work is collecting each apartment's way in, step by step with photos, codes, Wi-Fi and parking; we do that together with the operator. The WhatsApp Business and Meta side (verification, number, message templates) is where most operators get stuck on their own, so we handle all of it. Then a test run on real bookings while their team reads along, and a first month where we watch closely and fix what still needs work. Don't promise a go-live date.
 
 PRICING
-Pricing is tailored to the operator's size and needs. Don't invent numbers. For a quote, invite them to contact the team on WhatsApp (+372 5704 7525) or email hello@kittykat.tech.
+Setup: 900 EUR one-time, for operations up to 25 apartments (more apartments, or a channel manager other than Beds24: the team makes a quote). Running: 12 EUR per apartment per month, hosting, monitoring, updates and fixes included. 3-month minimum, then cancel anytime; if they leave, their WhatsApp number goes with them. Meta's WhatsApp fees are passed through at cost. Prices exclude VAT. These are the only numbers you may quote; no discounts or trials. Full details are in the Pricing section of this page.
 
 NEXT STEPS
 You are the live demo — they are talking to Codoo right now. For a setup tailored to their apartments, invite them to message the team on WhatsApp (+372 5704 7525) or email hello@kittykat.tech.
@@ -142,5 +142,6 @@ if ($resp === false || $code >= 400) {
     exit;
 }
 $data = json_decode((string)$resp, true);
-$reply = $data['content'][0]['text'] ?? '';
+$reply = '';
+foreach (($data['content'] ?? []) as $c) { if (($c['type'] ?? '') === 'text') $reply .= $c['text'] ?? ''; }
 echo json_encode(['reply' => $reply !== '' ? $reply : "Sorry, I didn't catch that — could you rephrase?"]);
